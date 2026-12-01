@@ -1,6 +1,6 @@
 /* CELASA — stylised map of the Cali-Baja / Arizona region, drawn from approximate coordinates. */
 (function () {
-  var LON0 = -119.1, LON1 = -111.3, LAT0 = 30.85, LAT1 = 35.12, W = 1000, H = 650;
+  var LON0 = -119.6, LON1 = -111.1, LAT0 = 30.85, LAT1 = 35.12, W = 1000, H = 600;
   function P(lon, lat) {
     return [((lon - LON0) / (LON1 - LON0)) * W, ((LAT1 - lat) / (LAT1 - LAT0)) * H];
   }
@@ -56,7 +56,7 @@
   ];
   var states = [
     { n: 'CALIFORNIA', c: [-116.9, 34.75] }, { n: 'ARIZONA', c: [-112.6, 34.4] },
-    { n: 'BAJA CALIFORNIA', c: [-115.55, 31.45] }, { n: 'SONORA', c: [-112.3, 31.2] }, { n: 'PACIFIC OCEAN', c: [-118.4, 31.75], sea: 1 }, { n: 'GULF OF CALIFORNIA', c: [-113.95, 31.0], sea: 1, small: 1 }
+    { n: 'BAJA CALIFORNIA', c: [-115.3, 31.15] }, { n: 'SONORA', c: [-112.3, 31.2] }, { n: 'PACIFIC OCEAN', c: [-118.4, 31.75], sea: 1 }, { n: 'GULF OF CALIFORNIA', c: [-113.95, 31.0], sea: 1, small: 1 }
   ];
 
   function build(svg) {
@@ -67,8 +67,8 @@
       '<radialGradient id="mapGlow"><stop offset="0" stop-color="#F2A01E" stop-opacity=".35"/><stop offset="1" stop-color="#F2A01E" stop-opacity="0"/></radialGradient>' +
       '<pattern id="seaLines" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V8" class="map-sea-line"/></pattern>' +
       '</defs>';
-    s += '<rect width="1000" height="650" class="map-land"/>';
-    s += '<rect width="1000" height="650" fill="url(#mapGrid)"/>';
+    s += '<rect width="1000" height="600" class="map-land"/>';
+    s += '<rect width="1000" height="600" fill="url(#mapGrid)"/>';
     s += '<path class="map-sea" d="' + smooth(pts(pacific), true) + '"/>';
     s += '<path class="map-sea-hatch" d="' + smooth(pts(pacific), true) + '"/>';
     s += '<path class="map-sea" d="' + smooth(pts(gulf), true) + '"/>';
@@ -97,7 +97,7 @@
       s += '<g class="map-route" data-route="' + k + '">' +
         '<path class="map-route__base" d="' + d + '"/>' +
         '<path class="map-route__line" d="' + d + '"/>' +
-        '<circle class="map-route__truck" r="7"/>' +
+
         '</g>';
     });
     // cities
